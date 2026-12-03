@@ -1,0 +1,21 @@
+{
+  "source": "local simulation for practice",
+  "temperature_unit": "celsius",
+  "readings": [
+    {
+      "sensor_id": "MTR-01",
+      "time_s": 0,
+      "temperature_c": 31.5
+    },
+    {
+      "sensor_id": "MTR-01",
+      "time_s": 1,
+      "temperature_c": 32.0
+    },
+    {
+      "sensor_id": "MTR-02",
+      "time_s": 0,
+      "temperature_c": 36.2
+    }
+  ]
+}
