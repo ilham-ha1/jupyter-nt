@@ -1,0 +1,4 @@
+profile_id,row_count,first_temperature_c,last_temperature_c,mean_temperature_c,max_temperature_c
+1,38,30.28,51.98,41.23710526315789,51.98
+2,38,33.94,60.92,47.31078947368422,60.92
+3,40,38.26,69.91,53.85850000000001,69.91

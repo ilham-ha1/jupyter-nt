@@ -1,0 +1,23 @@
+[
+  {
+    "profile_id":1,
+    "row_count":38,
+    "mean_temperature_c":41.2371052632,
+    "max_temperature_c":51.98,
+    "mean_rpm":901.2105263158
+  },
+  {
+    "profile_id":2,
+    "row_count":38,
+    "mean_temperature_c":47.3107894737,
+    "max_temperature_c":60.92,
+    "mean_rpm":1408.0526315789
+  },
+  {
+    "profile_id":3,
+    "row_count":40,
+    "mean_temperature_c":53.8585,
+    "max_temperature_c":69.91,
+    "mean_rpm":1902.7
+  }
+]

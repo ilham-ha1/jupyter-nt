@@ -1,0 +1,2 @@
+Practice reading a synthetic sensor CSV.
+Row count: 122
