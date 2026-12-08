@@ -1,0 +1,71 @@
+Use case: scientific-educational
+Asset type: One polished PNG educational infographic in Indonesian, a single overview of six introductory ML notebooks. Audience: beginner learning ML. Landscape canvas, generous resolution (aim 2400 x 1800 or higher if possible), crisp readable lettering.
+Primary request: A clear, friendly illustrated learning map of what has been studied, with six equal numbered panels arranged 3 columns by 2 rows. Read order left to right on each row, 1 2 3 / 4 5 6. Strong text hierarchy, ample whitespace. Put a compact workflow ribbon below the title and a clear learning takeaway banner along the bottom. Each panel combines a simple conceptual drawing with the short exact copy below, no tables of experiment scores.
+Style: Clean textbook infographic, rounded cards, small delightful hand-drawn scientific illustrations and diagrams; dark navy readable sans serif type, white background, pale blue, lavender, teal, warm orange accents. Broadly echo the reference course illustrations' friendly educational look, but simplify the density. Icons and diagrams must genuinely explain concepts. No watermark, no invented numerical results, no code blocks. Large bold headings and concise body text. All text in Indonesian except established method names.
+
+TITLE text exactly: "PETA BELAJAR MACHINE LEARNING"
+Subtitle exactly: "Ringkasan 6 modul: dari memahami masalah hingga menguji model pada data baru"
+Workflow ribbon exactly: "Tentukan tujuan → Siapkan data → Buat baseline → Latih model → Evaluasi → Simpan"
+
+Panel 1 heading exactly: "1. Alur kerja & baseline"
+Illustration: Flower measurements as labeled feature input, split into two piles of data, then a simple majority-class guess versus nearest-neighbor flower classification. No confusing validation/test label.
+Text exactly:
+"Fitur = petunjuk; target = yang diprediksi."
+"Training untuk belajar, validasi untuk memilih."
+"Baseline = tebakan sederhana sebagai pembanding."
+Key takeaway in colored strip exactly: "Model perlu mengalahkan baseline."
+
+Panel 2 heading exactly: "2. Regresi & klasifikasi"
+Illustration: Two miniature distinct visuals: scatter with fitted smooth curve and number output, and probability gauge leading to two category boxes via threshold. A small descending loss curve can support optimization.
+Text exactly:
+"Regresi memprediksi angka: linear & polynomial."
+"Klasifikasi memprediksi kelas: logistic regression."
+"Gradient descent: kurangi error langkah demi langkah."
+"Threshold mengubah probabilitas menjadi kelas."
+Key takeaway strip exactly: "Lebih kompleks belum tentu lebih baik."
+
+Panel 3 heading exactly: "3. Membandingkan model"
+Illustration: Distance-neighbor dots, a branching decision tree, a small forest of parallel trees, then a sequential tree chain. Clearly separate forest averaging from sequential boosting.
+Text exactly:
+"KNN & SVM: skala fitur sangat berpengaruh."
+"Decision Tree: aturan bercabang."
+"Random Forest: gabungkan banyak pohon."
+"XGBoost: pohon belajar secara berurutan."
+Key takeaway strip exactly: "Bandingkan pada pembagian data yang sama."
+
+Panel 4 heading exactly: "4. Clustering & embedding"
+Illustration: colored unlabeled point groups with centroid crosses for K-Means, curved two-moon groups with a few gray noise points for DBSCAN, and many-dimension grid compressing into a 2D dot map for embedding. Do not show labels as training inputs.
+Text exactly:
+"Clustering mencari kelompok tanpa label."
+"K-Means: pusat; DBSCAN/HDBSCAN: kepadatan."
+"PCA merangkum dimensi; t-SNE/UMAP memetakan."
+"Cek silhouette dan proporsi titik yang masuk cluster."
+Key takeaway strip exactly: "Gambar 2D yang rapi belum membuktikan model bagus."
+
+Panel 5 heading exactly: "5. Evaluasi & tuning"
+Illustration: Three simple cross-validation fold rows, a pipeline of preprocessing → model, and small contrasting train/validation curves indicating overfitting. Depict preprocessing inside each training fold, no leak from validation to fitting.
+Text exactly:
+"MAE/RMSE: besar error; R²: relatif ke baseline."
+"Precision: ketepatan; recall: kasus yang ditemukan."
+"F1 menyeimbangkan precision dan recall."
+"CV & GridSearchCV memilih setelan model."
+"Pipeline + regularisasi membantu evaluasi yang tepat."
+Key takeaway strip exactly: "Cegah kebocoran data; akurasi saja tidak cukup."
+
+Panel 6 heading exactly: "6. Proyek & refleksi"
+Illustration: Passenger icon and weather/rain icon both clearly synthetic practice, chronological timeline training → validation → final test with closed final-test box, then saved model artifact and checklist.
+Text exactly:
+"Latihan data sintetis: penumpang & hujan."
+"Imputasi, encoding, scaling dalam satu pipeline."
+"Pisahkan per grup atau waktu sesuai tujuan."
+"Pilih model dan threshold sebelum tes akhir."
+"Simpan pipeline, fitur, threshold & versi paket."
+Key takeaway strip exactly: "Catat eksperimen, jelaskan error dan keterbatasan."
+
+Bottom banner prominent exact text:
+"INTI PEMBELAJARAN"
+"Model yang baik mempelajari pola yang berguna pada data baru, bukan sekadar menghafal data latihan."
+Small bottom line exactly:
+"Bekal praktik: Python • NumPy • pandas • scikit-learn • visualisasi • eksperimen yang dapat diulang"
+
+Constraints: Six panels, readable and accurate text; balanced visual/text density. Preserve the distinction between validation used for development and the untouched final test. Do not claim project performance or mastery not demonstrated. This is a fresh synthesized overview, not a collage. Do not copy imprecise statements from older reference illustrations. Do not imply UMAP cannot transform new data. All illustrations should be scientifically plausible but conceptual, no fabricated charts with numeric results. Render every requested line accurately; no extra paragraphs.
