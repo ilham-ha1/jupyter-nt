@@ -1,0 +1,94 @@
+Use case: scientific-educational
+Asset type: ONE PNG infographic in Indonesian explaining exactly what is done in FinalProject_AUSWeather.ipynb, for a beginner learning machine learning.
+Composition: Landscape 3:2 educational poster, high-resolution crisp readable text, aim 2400x1600 if possible. Bold title on top, small workflow ribbon below, six illustrated numbered panels arranged 3 columns x 2 rows, then a bottom strip split into feature-importance and next-model sections. A narrow final takeaway line. Prefer legibility over decorative detail. White canvas, navy headings, pastel sky-blue, teal, lilac rounded cards, orange accents, friendly clean textbook drawings. Generous margins. Explanatory icons: weather station, small Australian map with Melbourne, calendar seasons, train/test piles, pipeline, decision trees, confusion matrix. No unnecessary characters.
+Title verbatim: "PROYEK PREDIKSI HUJAN DI MELBOURNE"
+Subtitle verbatim: "Apa yang dilakukan di notebook FinalProject_AUSWeather?"
+Workflow verbatim: "Data → Fitur → Pembagian data → Pipeline → Tuning → Evaluasi"
+
+Panel 1 heading: "1. Memuat & membersihkan data"
+Draw CSV weather records entering a filter and a tiny map of Melbourne and three weather stations.
+Text verbatim:
+"Data cuaca Australia, periode 2008–2017."
+"Hapus baris yang memiliki nilai kosong (dropna)."
+"Pilih Melbourne, MelbourneAirport, dan Watsonia."
+"Data akhir: 7.557 observasi."
+No imputation icon: this notebook removes incomplete rows.
+
+Panel 2 heading: "2. Menyiapkan target & fitur"
+Draw yesterday's weather observations pointing to today's rain/sun classification, then a calendar turning into four season icons. The calendar transformation must be Date → Season. Label the horizon as a naming convention in this notebook, not a date-shifting operation.
+Text verbatim:
+"Nama kolom disesuaikan:"
+"RainToday → RainYesterday"
+"RainTomorrow → RainToday (target)"
+"Date → Season, lalu kolom Date dihapus."
+"X = fitur cuaca; y = RainToday."
+Small supporting illustration for seasons: Summer, Autumn, Winter, Spring, appropriate southern hemisphere context.
+
+Panel 3 heading: "3. Memeriksa kelas & membagi data"
+Draw a two-color horizontal class proportion bar, with 76,3% in non-rain teal and 23,7% rain blue. A separate split bar 80%/20%.
+Exact copy:
+"Tidak hujan: 5.766 (76,3%)"
+"Hujan: 1.791 (23,7%)"
+"Latih 80%: 6.045 | Uji 20%: 1.512"
+"Stratify menjaga proporsi kelas."
+Highlighted mini takeaway: "Baseline selalu 'tidak hujan': 76,3%."
+This baseline is an analytical reference calculated from total class counts, not a trained DummyClassifier. No dummy estimator claim.
+
+Panel 4 heading: "4. Membuat pipeline"
+Show two parallel input paths merging:
+"Numerik → StandardScaler"
+"Kategori → OneHotEncoder"
+Then "ColumnTransformer → Random Forest"
+Text:
+"Scaling menyetarakan skala fitur numerik."
+"Encoding mengubah kategori menjadi angka."
+"Preprocessing dipelajari dari data latih."
+Illustration uses temperature, humidity numeric inputs and location/season categorical inputs. No imputer, PCA, or saved model since none are used here.
+
+Panel 5 heading: "5. Mencari setelan terbaik"
+Draw a small grid of tree settings and five stratified cross-validation fold rows, fully within training data. Ensure validation fold never flows into fitted preprocessing.
+Exact copy:
+"GridSearchCV + StratifiedKFold (5 fold)."
+"12 kombinasi parameter, dinilai dengan accuracy."
+"Hasil Random Forest yang tersimpan:"
+"50 pohon | max_depth=None | min_samples_split=2"
+"Skor CV ≈ 0,85."
+The 12 candidates are n_estimators=[50,100], max_depth=[None,10,20], min_samples_split=[2,5], 60 CV fits. Do not invent extra tuning, nested CV, or chronological splitting.
+
+Panel 6 heading: "6. Mengevaluasi data uji"
+Give this panel a particularly clear labeled 2x2 confusion matrix with rows = AKTUAL and columns = PREDIKSI, row and column order "Tidak hujan", "Hujan". Draw exact cells:
+top left "TN 1097"
+top right "FP 57"
+bottom left "FN 178"
+bottom right "TP 180"
+Axes must make it impossible to confuse FN with FP.
+Below matrix exact text:
+"Akurasi: 84,46%"
+"TPR / recall hujan: 180 ÷ (180 + 178) = 50,28%"
+Highlighted takeaway: "Akurasi tinggi, tetapi hampir separuh hujan terlewat."
+
+Bottom-left strip heading: "Fitur mana yang paling berpengaruh?"
+Draw tiny descending horizontal bars without numeric axis, labeled "Humidity3pm", "Pressure3pm", "Pressure9am", in this exact highest-first order. Add text: "Lihat feature_importances_ pada Random Forest."
+Small caveat: "Penting bagi model ≠ penyebab hujan."
+
+Bottom-right strip heading: "Tahap lanjutan: Logistic Regression"
+Draw forest icon → classifier/probability icon, with checklist classification report and confusion matrix.
+Exact copy: "Ganti classifier, sesuaikan grid, lalu latih ulang."
+"Hasil perbandingan belum tersedia pada notebook tersimpan."
+Do not invent Logistic Regression metrics or claim comparison succeeded. The saved notebook stops after fitting Logistic Regression due to model.predict NameError. Do not clutter the graphic with traceback or software troubleshooting; state status using the exact sentence above.
+
+Final footer exact text:
+"Pelajaran utama: bandingkan dengan baseline dan periksa recall, bukan hanya akurasi."
+"Catatan: notebook memakai split acak; evaluasi ramalan masa depan perlu pembagian waktu."
+
+Constraints: Render all Indonesian copy precisely, decimal commas and thousands periods as given. Accurate counts, matrix orientation, and numbers are essential. This summarizes the actual saved notebook, no invented performance, no Titanic labels, no assertion that random row splitting is a chronological forecast evaluation, no deployment or model export claim. Do not add URLs or source citations in the poster. No watermarks, no giant code listing. Six numbered panels with explanatory drawings plus the two small bottom strips; readable, organized, conceptually clear.
+ 
+FINAL TEXT CLEANUP PROMPT:
+Use case: text-localization
+Edit the supplied infographic with a targeted text cleanup only. Preserve the composition, six panels, illustrations, all numeric results, formulas, confusion matrix values and orientation, bottom feature ranking, and Logistic Regression pending-results status exactly. Keep the same landscape size and style. Do not alter the notebook.
+
+Make precisely these three text replacements:
+1. In panel 1, replace the whole lavender info-pill sentence "No imputation icon: this notebook removes incomplete rows." with Indonesian text exactly "Baris tidak lengkap dihapus sebelum pemodelan."
+2. In panel 2, replace the small beige note that starts "Horizon: penamaan..." with a short Indonesian explanation exactly "Gunakan informasi cuaca yang sudah tersedia saat prediksi."
+3. In panel 3, KEEP the bold baseline statement "Baseline selalu ‘tidak hujan’: 76,3%." but REMOVE the smaller explanatory paragraph beneath it about analytical reference and DummyClassifier. Leave a clean, compact takeaway box.
+No other edits. Ensure the confusing English production-instruction text is completely absent. All remaining text must be crisp and correctly spelled.
