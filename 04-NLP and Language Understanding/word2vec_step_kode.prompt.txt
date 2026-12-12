@@ -1,0 +1,44 @@
+Use case: infographic-diagram
+Asset type: Indonesian educational infographic saved beside a Jupyter notebook.
+Primary request: Explain what each major code step does in the actual notebook Integrating Word2Vec Part1-v2.ipynb. Create a polished, very readable high-resolution portrait infographic titled "WORD2VEC: KODE INI UNTUK APA?" with subtitle "Panduan langkah demi langkah • Integrating Word2Vec Part 1".
+Style: clean illustrated educational poster, light background, dark readable typography, restrained teal and orange accents, small meaningful illustrations of word tiles, tensors, neural layers and charts. Generous whitespace. Numbered panels and arrows establish a clear top-to-bottom reading order; use two columns where helpful. Code in monospaced dark code strips; concise Indonesian explanations below. Prioritize accurate legible labels over decoration. Use 8 numbered sections plus a small note footer. No logos, no watermark.
+Text and content, render faithfully:
+1. "Siapkan alat dan teks"
+Code: "%pip install ..." and "toy_data = ..."
+Explanation: "Instal pustaka, impor PyTorch, lalu sediakan teks latihan. Restart kernel setelah instalasi."
+Visual: toolbox and a page of sample text. A small helper note: "train_model, plot_embeddings, find_similar_words: fungsi bantu yang didefinisikan di awal."
+2. "Pecah teks dan buat kamus"
+Code: "tokenizer = get_tokenizer('basic_english')" and "build_vocab_from_iterator(...)"
+Explanation: "Tokenizer memecah teks menjadi token. Vocab memberi setiap token ID; <unk> menangani kata di luar kamus."
+Visual example: "The cat sleeps" → ["the", "cat", "sleeps"] → [ID, ID, ID]. Do not invent actual vocabulary indices.
+3. "Buat contoh belajar"
+Code: "CONTEXT_SIZE = 2" and "cobow_data / skip_data_flat"
+Explanation: "Geser jendela: ambil 2 kata di kiri dan 2 di kanan kata tengah."
+Visual example using original illustrative text (not song lyrics): "the small CAT sleeps peacefully" with CAT orange and surrounding context teal. CBOW: [the, small, sleeps, peacefully] → cat. Skip-gram: cat → the; cat → small; cat → sleeps; cat → peacefully. This is an illustration, not claimed actual corpus output.
+4. "Ubah menjadi batch tensor"
+Code: "collate_batch / collate_fn" and "DataLoader(..., batch_size=64)"
+Explanation: "Ubah kata menjadi ID dan tensor; kelompokkan maksimal 64 contoh per batch."
+Visual: CBOW contexts of lengths 4 and 4 concatenate into one strip; label "offsets = [0, 4]" and "Posisi awal tiap konteks, bukan ID kata". Brief extra: ".to(device): pilih GPU CUDA jika tersedia, atau CPU."
+5. "Bangun dua model"
+Two adjacent contrasting diagrams with explicit correct arrows.
+CBOW: "Konteks → EmbeddingBag (rata-rata) → Linear 24→12 → ReLU → Linear 12→V → logits".
+Skip-gram: "Kata tengah → Embedding 24 → ReLU → Linear 24→V → logits".
+Code labels: "class CBOW" and "class SkipGram_Model".
+Explanation: "CBOW menebak kata tengah. Skip-gram menebak satu kata sekitar per pasangan. V = jumlah token dalam vocab. Logits = skor mentah setiap kandidat kata."
+6. "Latih agar prediksi membaik"
+Code: "train_model(..., num_epochs=400)"
+Visual training cycle: "zero_grad() → model(...) → CrossEntropyLoss → backward() → clip_grad_norm_(..., 0.1) → optimizer.step()" with loop arrow.
+Explanation: "Hapus gradien lama, hitung prediksi dan kesalahan, hitung gradien, batasi normanya, lalu perbarui bobot dengan SGD. Ulangi seluruh data selama 400 epoch."
+7. "Pantau dan ambil embedding"
+Code: "plt.plot(epoch_losses)" and "embedding.weight.detach().cpu().numpy()"
+Explanation: "Grafik memantau rata-rata loss per epoch. Ambil bobot embedding sebagai vektor kata yang telah dipelajari."
+Visual: small clearly illustrative loss trend with axes "epoch" and "loss", no invented numeric measurements. Embedding matrix labeled "V × 24" and one word row highlighted. Small note: "CBOW: model_cbow.embedding • Skip-gram: model_sg.embeddings".
+8. "Lihat hubungan antarkata"
+Code: "plot_embeddings(word_embeddings, vocab=vocab)"
+Explanation: "t-SNE memproyeksikan vektor 24 dimensi ke 2D untuk eksplorasi. find_similar_words menghitung cosine similarity jika dipanggil."
+Visual: a small scatter labeled "Ilustrasi, bukan hasil eksekusi" with a few word points, no guaranteed meaningful clustering.
+Footer heading "CATATAN SAAT MEMBACA KODE"
+Footer text: "StepLR dibuat, tetapi scheduler.step() tidak dipanggil dalam train_model; learning rate tidak otomatis turun."
+Footer text: "GloVe dibahas sebagai latar belakang; alur utama notebook ini melatih CBOW dan Skip-gram pada toy_data."
+Bottom takeaway: "Hasil utama: vektor 24 angka untuk setiap kata, yang bisa dipakai sebagai fitur NLP."
+Constraints: accurately reflect actual executable code rather than incorrect notebook prose. Skip-gram ReLU comes BEFORE the linear layer. No softmax layer drawn before CrossEntropyLoss. Word2Vec embeddings are learned, IDs themselves are not embeddings. No classification training or GloVe loading shown as executed in this lab. This is a conceptual explanation, not evidence of running the notebook. All body explanations in Indonesian. Keep every numbered panel readable.
