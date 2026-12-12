@@ -1,4 +1,6 @@
 cognitiveclass/
-/introduction to ML practice/
-/introduction to DeepLearning Test/
-Deep Learning w Pytorch/Perceptron.ipynb
+
+# tanda kurung siku [] adalah karakter glob di gitignore, jadi harus di-escape
+\[1\]introduction to ML practice/
+\[2\]introduction to DeepLearning Test/
+\[3\]Deep Learning w Pytorch/fnn/Perceptron.ipynb
